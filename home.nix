@@ -67,6 +67,8 @@
     
     # Icon Pack
     papirus-icon-theme
+
+    # GTK3 Theme  
     adw-gtk3
 
     # Graphics Apps
@@ -74,7 +76,7 @@
     gimp3-with-plugins
 
     # Fonts
-    comic-mono
+    nerd-fonts.comic-shanns-mono
     nerd-fonts.jetbrains-mono
     font-awesome
 
@@ -111,11 +113,14 @@
     enableCompletion = true;
     shellAliases = {
       ll = "eza -la";
+      ls = "eza --grid --icons --hyperlink";
       cat = "bat";
       gs = "git status";
       rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
       bootclean = "sudo nix-collect-garbage -d";
       update = "sudo nixos-rebuild switch --recreate-lock-file --flake ~/nixos-config#zenbook";
+      av = "source .venv/bin/activate";
+      run = "python app.py";
     };
   };
 
@@ -196,6 +201,56 @@
       nvchad-ui
       catppuccin-nvim
     ];
+  };
+
+  # Gnome Extensions settings
+  dconf.enable = true;
+  dconf.settings = {
+    "org/gnome/shell" = {
+      # This is crucial: set to false to allow user extensions (which home-manager manages)
+      disable-user-extensions = false;
+
+      # List of UUIDs for all extensions you want to be enabled
+      enabled-extensions = with pkgs.gnomeExtensions; [
+        just-perfection.extensionUuid
+        search-light.extensionUuid
+        fuzzy-app-search.extensionUuid
+        appindicator.extensionUuid
+        clipboard-indicator.extensionUuid
+      ];
+    };
+  };
+  
+
+  # Theming
+  # Enable GTK theming configuration
+  gtk.enable = true;
+
+  # Set the GTK 3/4 theme. 
+  gtk.theme = {
+    name = "Adw-gtk3";
+    package = pkgs.adw-gtk3;
+  };
+
+  # Set the Icon Theme
+  gtk.iconTheme = {
+    name = "Papirus";
+    package = pkgs.papirus-icon-theme;
+  };
+
+  # Set the Cursor Theme
+  home.pointerCursor = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24; # or 32, 48, etc.
+    gtk.enable = true;
+    x11.enable = true;
+  };
+  
+  # Optional: Ensure the GTK cursor theme is also set (for compatibility)
+  gtk.cursorTheme = {
+    name = "Bibata-Modern-Classic";
+    package = pkgs.bibata-cursors;
   };
 
 
