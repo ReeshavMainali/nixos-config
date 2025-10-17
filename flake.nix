@@ -2,9 +2,8 @@
   description = "My NixOS Configuration";
 
   inputs = {
-  # Use the nixos-unstable channel for bleeding-edge packages
-  # (change back to a stable release like "nixos-25.05" if you need to pin)
-  nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
+  nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
     
     # Home manager for user environment management
     home-manager = {
