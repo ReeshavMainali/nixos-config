@@ -201,6 +201,9 @@
 
   programs.starship.enable = true;
 
+  # Hint electron app to use wayland
+  home.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # Let Home Manager install and manage itself
   programs.home-manager.enable = true;
 
